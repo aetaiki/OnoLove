@@ -1,0 +1,28 @@
+
+<h3>Tweet詳細</h3>
+<div class="post">
+  <p><%= @post.body %></p>
+  <p><%= @post.created_at %></p>
+    <% if user_signed_in? %>
+      <% if current_user.already_userliked?(@post) %>
+        <%= link_to post_userlike_path(id: @post.id, post_id: @post.id), data: { turbo_method: :delete } do %> 
+            <p>いいねを取り消す</p><%= @post.userlikes.count %>
+        <% end %>
+      <% else %>
+      <%= link_to post_userlikes_path(id: @post.id, post_id: @post.id), data: { turbo_method: :post }  do %>          
+    <p>いいね</p><%= @post.userlikes.count %>
+        <% end %>
+      <% end %>
+    <% else %>
+      <p>いいねの数 = </p><%= @post.userlikes.count %>
+    <% end %>
+  <%= link_to "編集する", edit_post_path(@post.id) %>
+</div>
+
+<h2>いいねしたユーザー</h2>
+<% @post.userliked_users.each do |user| %>
+  <li><%= user.email %></li>
+<% end %>
+
+<%= link_to "Tweet一覧に戻る", posts_path %>
+

@@ -1,0 +1,19 @@
+<%= stylesheet_link_tag 'posts_new', :media => "all" %>
+<h3>いまどうしてる？</h3>
+
+<div class="post-container">
+<%= form_for @post do |f| %>
+  <div class="field">
+    <%= f.label :body %>
+    <%= f.text_field :body, :size => 140 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :image %>
+    <%= f.file_field :image %>
+  </div>
+
+  <%= f.submit "Tweetする" %>
+<% end %>
+</div>
+<%= link_to "Tweet一覧に戻る", posts_path %>

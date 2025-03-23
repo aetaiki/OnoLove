@@ -1,0 +1,45 @@
+<%= stylesheet_link_tag 'posts_index', :media => "all" %>
+
+<div class="posts-container">
+
+<h3>みんなの投稿</h3>
+<%= link_to "ホームに戻る", tweets_path %>
+<%= link_to "新規投稿へ", new_post_path %>
+<div class="posts-container">
+<% @posts.each do |t| %>
+    <div class="post">
+    <div class="main-box">
+
+    <% if t.image.attached? %>
+        <%= image_tag t.image, size: '250x200'%>
+    <% end %>
+
+<div class="left-container">
+    <%= t.body %>
+  <% if user_signed_in? %>
+      <% if current_user.already_userliked?(t) %>
+           <%= button_to post_userlike_path(id: t.id, post_id: t.id), data: { turbo_method: :delete } do %>
+              <p>いいねを取り消す</p><%= t.userlikes.count %>
+          <% end %>
+      <% else %>
+          <%= button_to post_userlikes_path(id: t.id, post_id: t.id), data: { turbo_method: :post }  do %>            
+            <p>いいね</p><%= t.userlikes.count %>
+          <% end %>
+      <% end %>
+  <% else %>
+      <p>いいねの数 = </p><%= t.userlikes.count %>
+  <% end %>
+
+<div class="right-container">
+    <%= t.created_at %>
+    <%= link_to "詳細へ", post_path(t.id) %>
+    <%= link_to "編集する", edit_post_path(t.id) %>
+    <%= button_to "削除する", post_path(t.id), method: :delete %>
+
+    </div>
+    </div>
+
+    </div>
+<% end %>
+</div>
+
